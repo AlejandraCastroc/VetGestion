@@ -1,9 +1,9 @@
 [README.md](https://github.com/user-attachments/files/36302370/README.md)
-# 🐾 VetGestión
+# 🐾 VetGestion
 
 Aplicación web de gestión para clínicas veterinarias. Prototipo académico desarrollado para la asignatura Electiva I - Diseño de aplicaciones web I.
 
-**Sitio web:** https://alejandracastroc.github.io/VetGestion/
+**Sitio web:** https://alejandracastroc.github.io/VetGestion/ 
 
 **Acceso de demostración:** usuario `admin`, contraseña `1234`
 
