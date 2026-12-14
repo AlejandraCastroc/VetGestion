@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetGestión | Gestión Veterinaria</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- INICIO DE SESIÓN -->
+    <section id="login" class="login-container">
+        <div class="login-card">
+            <div class="logo">🐾</div>
+            <h2>VetGestión</h2>
+            <div class="text-start mb-3">
+                <h5 class="fw-bold mb-1">Inicio de sesión</h5>
+                <small class="text-muted">Accede a la gestión de tu clínica.</small>
+            </div>
+
+            <form id="loginForm" class="text-start">
+                <label class="form-label">Usuario</label>
+                <input type="text" id="usuario" class="form-control mb-3"
+                    placeholder="Introduce tu usuario" required>
+
+                <label class="form-label">Contraseña</label>
+                <input type="password" id="contrasena" class="form-control mb-3"
+                    placeholder="Introduce tu contraseña" required>
+
+                <button type="submit" class="btn btn-principal w-100">
+                    Ingresar
+                </button>
+            </form>
+
+            <small class="text-muted d-block mt-4">
+                Prototipo de demostración · Usuario: <b>admin</b> · Contraseña: <b>1234</b>
+            </small>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN -->
+    <div id="aplicacion" class="d-none">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+            <div class="marca">
+                <h4>🐾 VetGestión</h4>
+                <small>Gestión veterinaria</small>
+            </div>
+
+            <nav>
+                <button class="nav-link active" data-vista="inicio">Panel principal</button>
+                <button class="nav-link" data-vista="citas">Citas</button>
+                <button class="nav-link" data-vista="mascotas">Mascotas</button>
+                <button class="nav-link" data-vista="inventario">Inventario</button>
+            </nav>
+
+            <button id="cerrarSesion" class="cerrar-sesion">
+                Cerrar sesión
+            </button>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="contenido">
+
+            <header class="barra-superior">
+                <h5 id="tituloPagina">Panel principal</h5>
+                <span class="usuario-icono">U</span>
+            </header>
+
+            <div class="contenido-principal">
+
+                <!-- PANEL PRINCIPAL -->
+                <section id="inicio" class="vista">
+                    <h4>Resumen del día</h4>
+                    <p class="text-muted" id="fechaHoy"></p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="tarjeta">
+                                <p>Citas de hoy</p>
+                                <h2 id="panelCitasHoy">0</h2>
+                                <small id="panelPendientes"></small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tarjeta">
+                                <p>Vacunas próximas</p>
+                                <h2 id="panelVacunas">0</h2>
+                                <small>Durante los próximos 7 días</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tarjeta">
+                                <p>Productos con stock bajo</p>
+                                <h2 id="panelStockBajo">0</h2>
+                                <small>Revisar reposición</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-8">
+                            <div class="tarjeta">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Próximas citas</h5>
+                                    <button class="btn-ficha" data-ir="citas">Ver agenda</button>
+                                </div>
+                                <div class="table-responsive mt-3">
+                                    <table class="table align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha y hora</th>
+                                                <th>Mascota / propietario</th>
+                                                <th>Motivo</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tablaProximas"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="tarjeta">
+                                <h5>Accesos rápidos</h5>
+                                <button class="btn btn-principal w-100 mt-2" id="accesoCita">Nueva cita</button>
+                                <button class="btn btn-principal w-100 mt-2" id="accesoMascota">Registrar mascota</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- OTRAS SECCIONES -->
+                
+<!-- MÓDULO DE CITAS -->
+<section id="citas" class="vista d-none">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4>Agenda de citas</h4>
+            <p class="text-muted">Organiza y consulta las citas veterinarias.</p>
+        </div>
+
+        <button class="btn btn-principal" id="btnNuevaCita">
+            + Nueva cita
+        </button>
+    </div>
+
+    <!-- FORMULARIO DE CITAS -->
+    <div class="tarjeta mb-4 d-none" id="formularioCita">
+        <h5>Registrar nueva cita</h5>
+
+        <form id="formCita" class="mt-3">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Mascota</label>
+                    <select id="mascotaCita" class="form-select" required>
+                        <option value="">Seleccionar mascota</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" id="fechaCita"
+                        class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Hora</label>
+                    <input type="time" id="horaCita" min="08:00" max="18:59"
+                        class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Motivo de consulta</label>
+                    <select id="motivoCita" class="form-select" required>
+                        <option value="">Seleccionar motivo</option>
+                        <option>Consulta general</option>
+                        <option>Vacunación</option>
+                        <option>Control médico</option>
+                        <option>Desparasitación</option>
+                        <option>Urgencia</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Observaciones</label>
+                    <textarea id="observacionesCita"
+                        class="form-control" rows="3"
+                        placeholder="Observaciones adicionales..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-principal">
+                    Guardar cita
+                </button>
+
+                <button type="button" id="btnCancelarCita"
+                    class="btn btn-secondary">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- AGENDA SEMANAL Y CITAS DEL DÍA -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-9">
+            <div class="tarjeta">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h5 class="mb-0" id="rangoSemana"></h5>
+                    <div>
+                        <button class="btn-ficha" id="semanaAnterior">&larr; Anterior</button>
+                        <button class="btn-ficha" id="semanaHoy">Hoy</button>
+                        <button class="btn-ficha" id="semanaSiguiente">Siguiente &rarr;</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="calendario" id="calendario"></table>
+                </div>
+                <small class="text-muted">Selecciona una cita para ver la ficha de la mascota.</small>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="tarjeta">
+                <h5>Citas del día</h5>
+                <input type="date" id="filtroFechaCita" class="form-control mb-3">
+                <div id="citasDia"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="tarjeta">
+        <h5>Todas las citas</h5>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Mascota</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaCitas"></tbody>
+            </table>
+        </div>
+
+        <p id="mensajeCitas" class="text-muted"></p>
+    </div>
+
+</section>
+
+
+                
+<!-- MÓDULO DE MASCOTAS -->
+<section id="mascotas" class="vista d-none">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4>Directorio de mascotas</h4>
+            <p class="text-muted">Consulta y administra los pacientes.</p>
+        </div>
+
+        <button class="btn btn-principal" id="btnMostrarFormulario">
+            + Registrar mascota
+        </button>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="tarjeta mb-4 d-none" id="formularioMascota">
+        <h5>Registrar nueva mascota</h5>
+
+        <form id="formMascota" class="mt-3">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" id="nombreMascota"
+                        class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Especie</label>
+                    <select id="especieMascota" class="form-select" required>
+                        <option value="">Seleccionar especie</option>
+                        <option>Canina</option>
+                        <option>Felina</option>
+                        <option>Ave</option>
+                        <option>Otra</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Raza</label>
+                    <input type="text" id="razaMascota"
+                        class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Edad (años)</label>
+                    <input type="number" id="edadMascota"
+                        class="form-control" min="0" max="100" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Sexo</label>
+                    <select id="sexoMascota" class="form-select" required>
+                        <option value="">Seleccionar</option>
+                        <option>Hembra</option>
+                        <option>Macho</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Peso (kg)</label>
+                    <input type="number" id="pesoMascota" class="form-control" min="0" step="0.1" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Teléfono del propietario</label>
+                    <input type="tel" id="telefonoPropietario" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Correo del propietario</label>
+                    <input type="email" id="correoPropietario" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Nombre del propietario</label>
+                    <input type="text" id="propietarioMascota"
+                        class="form-control" required>
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-principal">
+                    Guardar mascota
+                </button>
+
+                <button type="button" id="btnCancelarMascota"
+                    class="btn btn-secondary">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- BUSCADOR -->
+    <div class="tarjeta mb-4">
+        <label class="form-label">Buscar mascota</label>
+        <input type="text" id="buscarMascota"
+            class="form-control"
+            placeholder="Buscar por nombre, especie o propietario...">
+    </div>
+
+    <!-- TABLA -->
+    <div class="tarjeta">
+        <h5>Listado de mascotas</h5>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Especie</th>
+                        <th>Raza</th>
+                        <th>Propietario</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaMascotas"></tbody>
+            </table>
+        </div>
+
+        <p id="mensajeMascotas" class="text-muted"></p>
+    </div>
+
+</section>
+
+                <!-- FICHA CLÍNICA DE LA MASCOTA -->
+<section id="ficha" class="vista d-none">
+<button id="btnCerrarFicha" class="btn-ficha mb-3">Volver a Mascotas</button>
+<div class="tarjeta">
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h5>Ficha clínica de la mascota</h5>
+    </div>
+
+    <hr>
+
+    <!-- DATOS GENERALES -->
+    <div id="contenidoFicha" class="ficha-datos"></div>
+
+    <!-- PESTAÑAS -->
+    <ul class="nav nav-tabs mt-4" id="pestanasFicha">
+        <li class="nav-item">
+            <button class="nav-link active" data-tab="historial">
+                Historial clínico
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-tab="vacunas">
+                Vacunas
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-tab="desparasitacion">
+                Desparasitación
+            </button>
+        </li>
+    </ul>
+
+    <!-- HISTORIAL CLÍNICO -->
+    <div id="historial" class="contenido-pestana mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5>Historial clínico</h5>
+            <button class="btn btn-principal btn-sm" id="btnNuevaConsulta">
+                + Nueva consulta
+            </button>
+        </div>
+
+        <div id="formularioConsulta" class="tarjeta mb-3 d-none">
+            <form id="formConsulta">
+                <div class="mb-3">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" id="fechaConsulta"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Motivo de consulta</label>
+                    <input type="text" id="motivoConsulta"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Observaciones y diagnóstico</label>
+                    <textarea id="observacionConsulta"
+                        class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Profesional veterinario</label>
+                    <input type="text" id="profesionalConsulta"
+                        class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-principal">
+                    Guardar consulta
+                </button>
+
+                <button type="button" id="btnCancelarConsulta"
+                    class="btn btn-secondary">
+                    Cancelar
+                </button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Motivo</th>
+                        <th>Observaciones</th>
+                        <th>Profesional</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaHistorial"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- VACUNAS -->
+    <div id="vacunas" class="contenido-pestana mt-4 d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5>Registro de vacunas</h5>
+            <button class="btn btn-principal btn-sm" id="btnNuevaVacuna">
+                + Registrar vacuna
+            </button>
+        </div>
+
+        <div id="formularioVacuna" class="tarjeta mb-3 d-none">
+            <form id="formVacuna">
+                <div class="mb-3">
+                    <label class="form-label">Nombre de la vacuna</label>
+                    <input type="text" id="nombreVacuna"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha de aplicación</label>
+                    <input type="date" id="fechaVacuna"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Próxima dosis</label>
+                    <input type="date" id="proximaVacuna"
+                        class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-principal">
+                    Guardar vacuna
+                </button>
+
+                <button type="button" id="btnCancelarVacuna"
+                    class="btn btn-secondary">
+                    Cancelar
+                </button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Vacuna</th>
+                        <th>Fecha de aplicación</th>
+                        <th>Próxima dosis</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVacunas"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- DESPARASITACIÓN -->
+    <div id="desparasitacion" class="contenido-pestana mt-4 d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5>Registro de desparasitación</h5>
+            <button class="btn btn-principal btn-sm" id="btnNuevaDesparasitacion">
+                + Registrar
+            </button>
+        </div>
+
+        <div id="formularioDesparasitacion" class="tarjeta mb-3 d-none">
+            <form id="formDesparasitacion">
+                <div class="mb-3">
+                    <label class="form-label">Producto aplicado</label>
+                    <input type="text" id="productoDesparasitacion"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha de aplicación</label>
+                    <input type="date" id="fechaDesparasitacion"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Próxima aplicación</label>
+                    <input type="date" id="proximaDesparasitacion"
+                        class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-principal">
+                    Guardar registro
+                </button>
+
+                <button type="button" id="btnCancelarDesparasitacion"
+                    class="btn btn-secondary">
+                    Cancelar
+                </button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Fecha de aplicación</th>
+                        <th>Próxima aplicación</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaDesparasitacion"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</section>
+
+                <!-- MÓDULO DE INVENTARIO -->
+                <section id="inventario" class="vista d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4>Control de existencias</h4>
+                            <p class="text-muted">Productos, vacunas y medicamentos de la clínica.</p>
+                        </div>
+                        <button class="btn btn-principal" id="btnNuevoProducto">+ Agregar producto</button>
+                    </div>
+
+                    <div class="tarjeta mb-4 d-none" id="formularioProducto">
+                        <h5 id="tituloProducto">Agregar producto</h5>
+                        <form id="formProducto" class="mt-3">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Producto</label>
+                                    <input type="text" id="nombreProducto" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Categoría</label>
+                                    <select id="categoriaProducto" class="form-select" required>
+                                        <option value="">Seleccionar categoría</option>
+                                        <option>Vacunas</option>
+                                        <option>Medicamentos</option>
+                                        <option>Material clínico</option>
+                                        <option>Alimentos</option>
+                                        <option>Otros</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Stock</label>
+                                    <input type="number" id="stockProducto" class="form-control" min="0" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Stock mínimo</label>
+                                    <input type="number" id="minimoProducto" class="form-control" min="0" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Fecha de vencimiento</label>
+                                    <input type="date" id="vencimientoProducto" class="form-control">
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-principal">Guardar producto</button>
+                                <button type="button" id="btnCancelarProducto" class="btn btn-secondary">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <input type="text" id="buscarProducto" class="form-control" placeholder="Buscar por nombre o categoría">
+                        </div>
+                        <div class="col-md-4">
+                            <div class="aviso-stock" id="avisoStock"></div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Categoría</th>
+                                        <th>Stock</th>
+                                        <th>Mínimo</th>
+                                        <th>Vencimiento</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaInventario"></tbody>
+                            </table>
+                        </div>
+                        <p id="mensajeInventario" class="text-muted"></p>
+                    </div>
+                </section>
+
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

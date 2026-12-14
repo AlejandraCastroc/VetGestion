@@ -1,0 +1,384 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f7;
+    color: #333;
+}
+
+/* INICIO DE SESIÓN */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f7;
+}
+
+.login-card {
+    background: white;
+    width: 380px;
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.login-card h2 {
+    font-weight: bold;
+}
+
+.login-card p {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.btn-principal {
+    background: #c9afe7;
+    color: #333;
+    border: none;
+    padding: 11px;
+    font-weight: bold;
+}
+
+.btn-principal:hover {
+    background: #b99bdc;
+}
+
+/* ESTRUCTURA PRINCIPAL */
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: white;
+    border-right: 1px solid #ddd;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.marca {
+    margin-bottom: 35px;
+}
+
+.marca h4 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.marca small {
+    color: #888;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar .nav-link {
+    text-align: left;
+    border: none;
+    padding: 11px;
+    background: transparent;
+    color: #444;
+    border-radius: 5px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: #c9afe7;
+    color: #333;
+}
+
+.cerrar-sesion {
+    margin-top: auto;
+    border: none;
+    background: transparent;
+    color: #777;
+    text-align: left;
+    padding: 10px;
+}
+
+.contenido {
+    margin-left: 220px;
+    min-height: 100vh;
+}
+
+.barra-superior {
+    background: white;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.barra-superior h5 {
+    margin: 0;
+}
+
+.usuario-icono {
+    background: #eee;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenido-principal {
+    padding: 30px;
+}
+
+.tarjeta {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    height: 100%;
+}
+
+.tarjeta p {
+    margin-bottom: 10px;
+}
+
+.tarjeta h2 {
+    font-weight: bold;
+}
+
+.table {
+    font-size: 14px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .contenido {
+        margin-left: 0;
+    }
+
+    .contenido-principal {
+        padding: 15px;
+    }
+
+    .login-card {
+        width: 90%;
+    }
+}
+
+/* MÓDULO DE MASCOTAS */
+
+#formularioMascota,
+#ficha .tarjeta {
+    border-top: 3px solid #c9afe7;
+}
+
+#mascotas .form-control,
+#mascotas .form-select {
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#mascotas table th {
+    background: #eeeeee;
+    font-weight: 600;
+}
+
+#mascotas table td {
+    padding: 14px 10px;
+}
+
+.btn-ficha {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 6px 14px;
+    border-radius: 4px;
+}
+
+.btn-ficha:hover {
+    background: #c9afe7;
+}
+
+.ficha-datos {
+    background: #f5f5f7;
+    padding: 18px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+/* MÓDULO DE CITAS */
+
+#formularioCita {
+    border-top: 3px solid #c9afe7;
+}
+
+#citas .form-control,
+#citas .form-select {
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#citas table th {
+    background: #eeeeee;
+    font-weight: 600;
+}
+
+#citas table td {
+    padding: 13px 10px;
+}
+
+.estado-cita {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estado-pendiente {
+    background: #fff0ce;
+    color: #946500;
+}
+
+.estado-atendida {
+    background: #d9f1df;
+    color: #24713a;
+}
+
+.estado-cancelada {
+    background: #f8dddd;
+    color: #a12c2c;
+}
+
+.btn-estado {
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 12px;
+}
+
+/* FICHA CLÍNICA */
+
+#ficha .tarjeta {
+    border-top: 3px solid #c9afe7;
+}
+
+#ficha .nav-tabs .nav-link {
+    color: #555;
+}
+
+#ficha .nav-tabs .nav-link.active {
+    color: #333;
+    border-top: 3px solid #c9afe7;
+    font-weight: bold;
+}
+
+.contenido-pestana {
+    min-height: 200px;
+}
+
+.ficha-datos {
+    background: #f5f5f7;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.ficha-datos h4 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#ficha .table th {
+    background: #eeeeee;
+}
+
+/* FOTO (MARCADOR) */
+.foto-marcador {
+    width: 110px;
+    height: 110px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #777;
+}
+
+/* AGENDA SEMANAL */
+.calendario {
+    width: 100%;
+    min-width: 640px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.calendario th,
+.calendario td {
+    border: 1px solid #ddd;
+    padding: 3px;
+    vertical-align: top;
+}
+.calendario th { background: #eeeeee; text-align: center; padding: 8px 3px; }
+.calendario th.hoy { background: #c9afe7; }
+.calendario th:first-child { width: 58px; }
+.calendario td { height: 44px; }
+.bloque-cita {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #eeeeee;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    padding: 3px 5px;
+    overflow-wrap: anywhere;
+}
+.bloque-cita:hover { background: #c9afe7; }
+.cita-dia {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+/* INVENTARIO */
+#formularioProducto { border-top: 3px solid #c9afe7; }
+#inventario table th { background: #eeeeee; }
+.aviso-stock {
+    background: #eeeeee;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.btn-ficha { margin: 2px 0; }
+.fila { cursor: pointer; }
+.btn-ficha, .btn-estado { white-space: nowrap; }
